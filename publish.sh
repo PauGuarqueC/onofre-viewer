@@ -63,6 +63,16 @@ find "${ONOFRE_ESTAT:-/home/pguarque/prova_ICON_simu}" -maxdepth 1 -type f \
      \( -name "onofre_fm_*.nc" -o -name "ONOFRE_rothermel_*.nc" \) -mtime +7 -delete
 echo "✓ Retenció de 7 dies aplicada a ${ONOFRE_ESTAT:-/home/pguarque/prova_ICON_simu}"
 
+# ── 2c. Còpia a outputs/ (la nova plataforma llegeix d'allà). Transitori:
+#       mentre convisquin GitHub Pages i la plataforma, les dades van als dos llocs.
+ONOFRE_WEB_OUT="${ONOFRE_WEB_OUT:-/home/labfire/visors/outputs/onofre}"
+if [ -n "$(ls -A "$REPO_DIR/docs/data" 2>/dev/null)" ]; then
+    rsync -rlt --omit-dir-times --delete "$REPO_DIR/docs/data/" "$ONOFRE_WEB_OUT/" || echo "⚠ La còpia a $ONOFRE_WEB_OUT ha fallat" >&2
+    echo "✓ Dades copiades a $ONOFRE_WEB_OUT"
+else
+    echo "⚠ docs/data buida: no es copia res a $ONOFRE_WEB_OUT" >&2
+fi
+
 # ── 3. Publica al repo ───────────────────────────────────────────────────────
 cd "$REPO_DIR"
 git add docs/data
