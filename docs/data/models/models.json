@@ -1,0 +1,37 @@
+{
+ "models": [
+  {
+   "id": "arome",
+   "label": "AROME",
+   "variables": {
+    "complexitat": [
+     "latest_00"
+    ],
+    "piroconveccio": [
+     "latest_00"
+    ],
+    "ros_fli": [
+     "latest_00"
+    ]
+   }
+  },
+  {
+   "id": "wrf",
+   "label": "WRF-SMC",
+   "variables": {
+    "complexitat": [
+     "latest_00",
+     "latest_12"
+    ],
+    "piroconveccio": [
+     "latest_00",
+     "latest_12"
+    ],
+    "ros_fli": [
+     "latest_00",
+     "latest_12"
+    ]
+   }
+  }
+ ]
+}
