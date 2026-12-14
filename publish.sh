@@ -65,9 +65,10 @@ echo "✓ Retenció de 7 dies aplicada a ${ONOFRE_ESTAT:-/home/pguarque/prova_IC
 
 # ── 2c. Còpia a outputs/ (la nova plataforma llegeix d'allà). Transitori:
 #       mentre convisquin GitHub Pages i la plataforma, les dades van als dos llocs.
+#       outputs/onofre/models/ (AROME, WRF) l'escriu actualitza_dev.sh: no s'hi toca.
 ONOFRE_WEB_OUT="${ONOFRE_WEB_OUT:-/home/labfire/visors/outputs/onofre}"
 if [ -n "$(ls -A "$REPO_DIR/docs/data" 2>/dev/null)" ]; then
-    rsync -rlt --omit-dir-times --delete "$REPO_DIR/docs/data/" "$ONOFRE_WEB_OUT/" || echo "⚠ La còpia a $ONOFRE_WEB_OUT ha fallat" >&2
+    rsync -rlt --omit-dir-times --delete --exclude "/models/" "$REPO_DIR/docs/data/" "$ONOFRE_WEB_OUT/" || echo "⚠ La còpia a $ONOFRE_WEB_OUT ha fallat" >&2
     echo "✓ Dades copiades a $ONOFRE_WEB_OUT"
 else
     echo "⚠ docs/data buida: no es copia res a $ONOFRE_WEB_OUT" >&2
