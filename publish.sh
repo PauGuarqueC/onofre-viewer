@@ -54,7 +54,9 @@ echo "✓ Notebook executat correctament (run ${RUN_HOUR}Z)."
 #       brossa acumulada. Sense això, el repo creix sense control (~100+MB
 #       per dia a escala Europa). ────────────────────────────────────────────
 BEFORE_SIZE=$(du -sh "$REPO_DIR/docs/data" 2>/dev/null | cut -f1)
-find "$REPO_DIR/docs/data" -mindepth 2 -maxdepth 2 -type d ! -name 'latest_00' ! -name 'latest_12' -exec rm -rf {} +
+#       docs/data/models/ (AROME, WRF) l'escriu actualitza_dev.sh: no s'hi toca
+#       (docs/data és un muntatge d'outputs/onofre, són la mateixa carpeta).
+find "$REPO_DIR/docs/data" -mindepth 2 -maxdepth 2 -type d ! -name 'latest_00' ! -name 'latest_12' ! -path "$REPO_DIR/docs/data/models/*" -exec rm -rf {} +
 AFTER_SIZE=$(du -sh "$REPO_DIR/docs/data" 2>/dev/null | cut -f1)
 echo "✓ Runs antics netejats. Mida docs/data: $BEFORE_SIZE → $AFTER_SIZE"
 
